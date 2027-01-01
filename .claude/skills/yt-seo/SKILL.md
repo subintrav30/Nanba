@@ -1,47 +1,34 @@
 ---
 name: yt-seo
 description: >-
-  Write the description, tags and search-facing text for a YouTube video,
-  aimed at the query a real person types. Use for "write my description",
-  "tags", "SEO", "help this video get found", "nobody is finding this".
+  Writes a YouTube video's description with chapters, tags and three
+  hashtags, and checks them against YouTube's rules (chapters at 0:00
+  first, at least three, ten seconds each), so more people find the video
+  in search. Use for "write my description", "add chapters", "YouTube SEO",
+  "tags for this video".
 ---
 
-# yt-seo
+# Description, chapters, tags
 
-Search is a smaller lever than packaging and a bigger one than people think for evergreen videos.
-For a video aimed at the subscriber feed, say so and spend the effort on `/yt-package` instead.
+1. **Search words.** Ask what someone would type to find this video, or
+   work it out from the title and script: one main phrase and two or three
+   others. Check a few in YouTube's own search box suggestions through
+   Chrome if it's connected.
+2. **Description.** The first two lines show before "...more" and in
+   search: put the main phrase there, in a sentence a person would say.
+   Then what the video covers, then links, then three hashtags.
+3. **Chapters** from the transcript or script: the first at 0:00, at least
+   three, each ten seconds or longer, named the way a viewer would search.
+4. **Tags:** the main phrase, its variations, common misspellings, the
+   topic. 500 characters in all at most.
+5. **Check:**
 
-## Before you write
+   ```bash
+   python3 ~/.claude/skills/yt-seo/seocheck.py description description.txt --length 12:48 --words "main phrase, second phrase"
+   python3 ~/.claude/skills/yt-seo/seocheck.py tags tags.txt
+   ```
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
-2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
-   one, ask for it or write the line without it.
+   (Plugin or project install: `find ~/.claude . -path '*yt-seo/seocheck.py' 2>/dev/null | head -1`.)
 
-## The description
-
-- **The first two lines are the only ones anyone reads.** They show above "...more" and they are
-  the search snippet. Say what the video gives them, in the words they would have typed.
-- Then the link or the resource, if there is one, so it is above the fold.
-- Then chapters (`/yt-chapters` writes them).
-- Then the long version: what is covered, who it is for, what it assumes.
-
-## Tags, honestly
-
-Tags are a weak signal and YouTube has said so. Use them for disambiguation - spellings, the tool
-names, the abbreviations people actually type - and stop. Fifteen is plenty. A wall of tags is not
-a strategy and stuffing unrelated ones is against the terms.
-
-## The query test
-
-Before handing anything over, write the three search queries this video should win, and check the
-title and first two description lines contain the words in those queries. If they do not, the
-problem is the title, not the description.
-
-## The gate
-
-Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
-copies, and the last line of every run is the question: **ship it, or change it?**
+   Fix whatever it flags, run `/yt-human` on the description, and hand
+   over the description and tags to paste in Studio.
